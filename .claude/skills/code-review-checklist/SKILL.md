@@ -11,11 +11,11 @@ description: 설계 브리프 대비 완결성, 프로젝트 규약 준수, lint
 
 ## Workflow
 
-1. `{RUN_DIR}/01-design.md`, `02-implementation.md`, `03-tests.md`, `04-regression.md` 를 모두 읽는다.
+1. `{ROUND_DIR}/01-design.md`, `02-implementation.md`, `03-tests.md`, `04-regression.md` 를 모두 읽는다.
 2. 변경된 코드와 테스트 파일을 직접 열어 근거를 확보한다.
 3. 아래 체크리스트 각 항목에 pass/fail 과 근거를 적는다. 프로젝트 규칙 문서의 '리뷰 추가 점검 항목'을 같은 표에 이어 붙인다.
 4. fail 항목의 대상을 실패 유형 표에 따라 지정한다.
-5. `{RUN_DIR}/05-review.md` 에 저장한다.
+5. `{ROUND_DIR}/05-review.md` 에 저장한다.
 
 ## 산출물 형식 (`05-review.md`)
 

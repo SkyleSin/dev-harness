@@ -222,11 +222,12 @@ RUN_FILE_LIMITS = {"design.md": 100, "00-input.md": 60}
 def check_runs() -> None:
     for run in sorted((KNOW / "runs").glob("*/")):
         for name, limit in RUN_FILE_LIMITS.items():
-            f = run / name
-            if f.exists():
-                n = len(read(f).splitlines())
-                if n > limit:
-                    warnings.append(f"{rel(f)}: {n}줄 (기준 {limit}줄 이하)")
+            # 옛 형식(실행 폴더 직하)과 라운드 폴더(rounds/rN/) 모두 점검한다
+            for f in [run / name, *sorted(run.glob(f"rounds/*/{name}"))]:
+                if f.exists():
+                    n = len(read(f).splitlines())
+                    if n > limit:
+                        warnings.append(f"{rel(f)}: {n}줄 (기준 {limit}줄 이하)")
 
 
 def main() -> int:

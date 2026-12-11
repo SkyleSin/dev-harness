@@ -11,10 +11,10 @@ description: 설계 브리프대로 코드를 편집한 뒤 lint/type 을 실행
 
 ## Workflow
 
-1. `{RUN_DIR}/01-design.md` 의 변경 파일 목록과 각 섹션을 대조한다.
+1. `{ROUND_DIR}/01-design.md` 의 변경 파일 목록과 각 섹션을 대조한다.
 2. 실제로 편집한 파일 리스트를 얻고 (`git status` 등, `TARGET` 기준) 각 파일의 변경 요지를 한 줄로 요약한다.
 3. 프로젝트 규칙 문서의 '명령'에 있는 lint/type 명령을 실행해 결과를 기록한다. 명령이 문서에 없으면 추측하지 않고 "확인 필요" 로 적는다.
-4. 아래 양식으로 `{RUN_DIR}/02-implementation.md` 를 저장한다.
+4. 아래 양식으로 `{ROUND_DIR}/02-implementation.md` 를 저장한다.
 
 ## 산출물 형식 (`02-implementation.md`)
 

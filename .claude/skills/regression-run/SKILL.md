@@ -16,7 +16,7 @@ baseline 위치: `knowledge/baselines/{TARGET_SLUG}/`
 1. `{RUN_DIR}/00-input.md` 에서 `regression_mode` 를 확인한다. `skip` 이면 3, `full` 이면 2.
 2. 전체 실행: 프로젝트 규칙 문서의 전체 테스트 명령. 실패 노드 ID 를 수집한다. 명령이 없으면 추측하지 않고 `blocked` 로 반환한다.
 3. skip 인 경우:
-   - `{RUN_DIR}/04-regression.md` 에 "사용자 요청으로 스킵" 을 명시한다.
+   - `{ROUND_DIR}/04-regression.md` 에 "사용자 요청으로 스킵" 을 명시한다.
    - baseline 은 갱신하지 않는다.
    - tester 가 위험 상황(마이그레이션 편집, 핸들러 전면 변경, 공용 유틸 편집)을 감지했으면 상단에 ⚠️ 경고를 추가한다.
 4. baseline 처리 — **파일 두 개의 성격이 다르다. 절대 섞지 말 것.**
@@ -37,7 +37,7 @@ baseline 위치: `knowledge/baselines/{TARGET_SLUG}/`
    - 인벤토리에 있는데 이번 실행에 **없는** 노드 = 삭제되었거나 이름이 바뀐 테스트.
    - 이번 변경으로 의도한 것인지, 이전 작업에서 갱신이 누락된 것인지 구분해 `04-regression.md` 에 적는다 (`git show HEAD:<파일>` 로 확인 가능).
    - 확인 후 인벤토리를 이번 통과 목록으로 갱신한다.
-6. 아래 양식으로 `{RUN_DIR}/04-regression.md` 를 저장한다.
+6. 아래 양식으로 `{ROUND_DIR}/04-regression.md` 를 저장한다.
 
 ## 산출물 형식 (`04-regression.md`)
 

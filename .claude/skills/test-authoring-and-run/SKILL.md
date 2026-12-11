@@ -11,11 +11,11 @@ description: 승인된 설계 브리프의 테스트 계획과 실제 구현 dif
 
 ## Workflow
 
-1. `{RUN_DIR}/01-design.md` 의 테스트 계획과 `{RUN_DIR}/02-implementation.md` 의 변경 파일 목록을 로드한다.
+1. `{ROUND_DIR}/01-design.md` 의 테스트 계획과 `{ROUND_DIR}/02-implementation.md` 의 변경 파일 목록을 로드한다.
 2. 대상의 기존 `tests/` 구조와 conftest 관례(fixture, marker, 배치)를 확인한다.
 3. 테스트 파일을 작성하거나 편집한다.
 4. 프로젝트 규칙 문서의 테스트 명령으로 **구체 파일 또는 노드 ID 만** 실행한다 (전체 X). 명령이 없으면 추측하지 않고 `blocked` 로 반환한다.
-5. 결과를 아래 양식으로 `{RUN_DIR}/03-tests.md` 에 저장한다.
+5. 결과를 아래 양식으로 `{ROUND_DIR}/03-tests.md` 에 저장한다.
 
 ## 산출물 형식 (`03-tests.md`)
 

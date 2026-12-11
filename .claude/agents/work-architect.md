@@ -11,13 +11,14 @@ skills:
 
 ## 호출 입력
 
-Orchestrator 가 프롬프트로 넘기는 값: `TARGET`(대상 폴더), `TARGET_SLUG`, `RUN_DIR`(실행 폴더), 요청 요약. 파일 편집은 `RUN_DIR` 안에서만 합니다.
+Orchestrator 가 프롬프트로 넘기는 값: `TARGET`(대상 폴더), `TARGET_SLUG`, `RUN_DIR`(실행 폴더), `ROUND_DIR`(이번 라운드 폴더, 예 `{RUN_DIR}/rounds/r2/`), 요청 요약, 이 설계를 시작하게 된 사유. 파일 편집은 `RUN_DIR` 안에서만 합니다. 설계 산출물(`01-design.md`, `design.md`)은 `ROUND_DIR` 에, `decisions.md` 는 `RUN_DIR` 에 둡니다.
 
 ## 책임
 
 - `{RUN_DIR}/00-input.md` 와 `{RUN_DIR}/decisions.md`(있으면)를 읽습니다.
-- `project-context-loader` 로 프로젝트 지식 문서와 관련 코드를 로드합니다.
-- `design-brief` 양식으로 `{RUN_DIR}/01-design.md` 를 작성하고, 이어서 `{RUN_DIR}/design.md` 를 새로 씁니다. 설계가 바뀌면 `01-design.md` 를 먼저 고치고 `design.md` 를 다시 씁니다.
+- 라운드가 2 이상이면 직전 라운드의 `01-design.md` 와 `decisions.md` 에서 확정된 항목, 직전 라운드의 `02`~`05` 를 읽어 무엇이 이미 구현·검증됐는지 파악합니다. 이전 라운드 폴더의 파일은 고치지 않습니다.
+- `project-context-loader` 로 프로젝트 지식 문서와 관련 코드를 로드합니다. 라운드가 2 이상이면 코드는 이미 일부 구현되어 있을 수 있으므로 현재 코드 상태를 직접 확인합니다.
+- `design-brief` 양식으로 `{ROUND_DIR}/01-design.md` 를 작성하고, 이어서 `{ROUND_DIR}/design.md` 를 새로 씁니다. 같은 라운드 안에서 설계가 바뀌면 `01-design.md` 를 먼저 고치고 `design.md` 를 다시 씁니다. 라운드가 2 이상이면 직전 설계를 바탕으로 새 라운드의 `01-design.md` 를 쓰되, 맨 앞에 '이전 라운드 대비 변경' 표(바뀐 결정, 이미 구현된 부분 중 다시 손볼 것, 유지되는 것)를 둡니다. 변경 파일 목록은 이번 라운드에서 새로 편집할 것만 적습니다.
 - 사용자 결정이 필요한 것은 `{RUN_DIR}/decisions.md` 에 항목으로 등록합니다 (양식: `.claude/docs/runs.md`). 설계 문서에는 질문을 쓰지 않고 항목 제목으로만 인용합니다.
 - `decisions.md` 에 사용자 질문(`  ->`)이 있고 그 아래에 Claude 답(`  - `)이 없으면 답을 이어 씁니다. 해결 여부는 사용자 결정이 분명하고 남은 것이 없을 때만 `[x]` 로 판단합니다.
 
@@ -36,7 +37,7 @@ Orchestrator 가 프롬프트로 넘기는 값: `TARGET`(대상 폴더), `TARGET
 
 ```
 결과: done | blocked
-산출물: {RUN_DIR}/01-design.md, {RUN_DIR}/design.md, {RUN_DIR}/decisions.md
+산출물: {ROUND_DIR}/01-design.md, {ROUND_DIR}/design.md, {RUN_DIR}/decisions.md
 요약: 설계 방향 3~5문장
 미해결 질문: [ ] 항목 제목 목록 (없으면 "없음")
 차단/질문: 사용자에게 전달할 내용 (없으면 "없음")

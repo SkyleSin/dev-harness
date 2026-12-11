@@ -2,11 +2,14 @@
 
 `work-orchestrator` 하네스의 실행 산출물 규약. 산출물은 하네스 저장소가 아니라 환경별 지식 저장소(`knowledge/`)에 쌓인다.
 
+**실행(run) 하나는 작업 주제 하나이고, 그 안에 라운드(round)가 여러 번 쌓인다.** 라운드는 설계 하나와 그 설계로 진행한 구현·테스트·회귀·리뷰의 묶음이다. 결정이나 리뷰 결과로 설계가 바뀌면 같은 실행 안에 새 라운드를 만든다.
+
 ## 폴더
 
 ```
 knowledge/
-├── runs/{YYYYMMDD}-{TARGET_SLUG}-{slug}/   한 번의 실행 (실행마다 폴더가 따로 생긴다)
+├── runs/{YYYYMMDD}-{TARGET_SLUG}-{slug}/   한 작업 주제의 실행 (주제마다 폴더가 따로 생긴다)
+│   ├── rounds/r1/, r2/, ...                 라운드별 설계·구현·테스트·회귀·리뷰 산출물
 └── baselines/{TARGET_SLUG}/                 대상별 테스트 baseline (실행 사이에 공유)
 ```
 
@@ -14,9 +17,13 @@ knowledge/
 
 ## 실행 폴더의 파일 지도
 
+실행 폴더 바로 아래에는 라운드를 가로지르는 파일(`status.md`, `00-input.md`, `decisions.md`, `final.md`, `improvement-log.md`, `light.md`, `baseline-proposal/`)을 두고, 단계 산출물(`01`~`05`, `design.md`)은 `rounds/rN/` 에 둔다. `design.md` 와 `01`~`05` 파일 이름 앞에 `rounds/rN/` 이 붙는다고 읽는다. 이전 라운드 폴더의 파일은 고치지 않는다.
+
+2026-12-11 이전 실행은 라운드 없이 실행 폴더 바로 아래에 `01`~`05`, `design.md` 가 있다. 이 실행들은 옛 형식 그대로 둔다.
+
 | 파일 | 만드는 역할 | 다음 읽는 역할 | 재사용 |
 | --- | --- | --- | --- |
-| `status.md` | orchestrator | orchestrator | 진행 상태, 재개·부분 재실행의 기준 |
+| `status.md` | orchestrator | orchestrator | 현재 위치(`current`)와 라운드별 진행 상태, 재개·부분 재실행의 기준 |
 | `00-input.md` | orchestrator | 전원 | 요청 정리, `regression_mode` (60줄 이하, 긴 자료는 경로만 적는다) |
 | `01-design.md` | work-architect | implementer, tester, reviewer | 설계 정본. 여러 단계면 맨 앞에 '단계별 읽기 범위' 표 |
 | `design.md` | work-architect | Gate 1 사용자 | `01-design.md` 에서 뽑아 쓴 읽기용 요약 (80줄 안팎) |
@@ -26,12 +33,14 @@ knowledge/
 | `04-regression.md` | work-tester | reviewer | 전체 회귀 결과 |
 | `05-review.md` | work-reviewer | orchestrator(Gate 2) | 최종 판정 |
 | `light.md` | orchestrator | 사용자, 다음 실행 | 간단 경로 전용 요약: `final.md` 와 `improvement-log.md` 를 대신한다. 이 경로에는 `01`, `design.md`, `decisions.md`(승인 항목 제외), `05` 가 없다 |
-| `final.md` | orchestrator | 사용자, 다음 실행 | 커밋 메시지 초안, 변경 요약, 남은 위험, 커밋이 필요한 저장소(코드·`knowledge/`) |
+| `final.md` | orchestrator | 사용자, 다음 실행 | 커밋 메시지 초안, 라운드별 요지, 변경 요약, 남은 위험, 커밋이 필요한 저장소(코드·`knowledge/`) |
 | `improvement-log.md` | orchestrator | 다음 개선 | 프로젝트 문서 갱신 후보, 하네스 개선 아이디어 |
 
 파일 이름에 번호가 있으면 단계 사이를 넘기는 파일이고, 번호가 없는 `design.md`, `decisions.md` 는 사용자가 읽고 답하는 파일이다.
 
 ## status.md 양식
+
+맨 위에 헤더와 현재 위치(`current`)를 두고, 라운드마다 단계 표를 하나씩 아래로 추가한다. 이전 라운드 표는 고치지 않는다. 전체 예시와 갱신 규칙은 `work-orchestrator` 의 '실행 폴더와 status.md' 절.
 
 ```md
 mode: subagent
@@ -39,11 +48,14 @@ target: apps/service-a
 regression_mode: full | skip
 path: full | light
 created: 2026-10-16 14:00
+current: r2 / T02 implement / 대기: 사용자 (decisions.md 의 [승인] r2 설계)
+
+## r1 (시작 사유: 최초 요청)
 
 | step | owner | status | output | updated | note |
 ```
 
-status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `skipped`.
+status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `skipped`. 간단 경로(`light`)는 라운드 없이 표 하나만 둔다.
 
 ## decisions.md 양식
 
@@ -83,8 +95,8 @@ status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `ski
 | 상황 | 등록하는 쪽 | 유형 |
 | --- | --- | --- |
 | 설계 중 정해야 할 결정 | architect | `[결정]` |
-| 설계 승인 (Gate 1) | orchestrator, architect 반환 직후 | `[승인]` |
-| 요청 변경으로 기존 승인이 무효가 됨 | orchestrator | `[승인]` (새 항목) |
+| 라운드별 설계 승인 (Gate 1, 제목에 `r{N}` 표기) | orchestrator, architect 반환 직후 | `[승인]` |
+| 요청 변경으로 같은 라운드의 기존 승인이 무효가 됨 | orchestrator | `[승인]` (새 항목) |
 | 에이전트가 돌려준 "결정 필요", 리뷰어의 "사용자 재확인 요청" | orchestrator | `[결정]` |
 | 위험 경고가 있는 회귀 skip 확정, 재작업 두 번째 실패 후 진행 방향, 브리프 애매 확인 | orchestrator | `[결정]` |
 | 최초 baseline 제안을 `knowledge/baselines/` 로 옮기기 | orchestrator | `[승인]` |
@@ -99,7 +111,7 @@ status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `ski
 
 ## design.md (읽기용 요약)
 
-- `01-design.md` 가 정본이다. `design.md` 는 `01-design.md` 를 다 쓴 뒤 그 내용에서 뽑아 새로 쓰고, `design.md` 에만 있는 정보는 두지 않는다.
+- 각 라운드 폴더에서 `01-design.md` 가 정본이다. `design.md` 는 `01-design.md` 를 다 쓴 뒤 그 내용에서 뽑아 새로 쓰고, `design.md` 에만 있는 정보는 두지 않는다.
 - 설계가 바뀌면 `01-design.md` 를 먼저 고치고 `design.md` 를 다시 쓴다. 사용자는 `design.md` 를 직접 고치지 않고 의견을 `decisions.md` 로 남긴다.
 - 80줄 안팎(점검 스크립트는 100줄을 넘으면 경고). 맨 위에 기준(`기준: 01-design.md, {날짜}`), 하는 일, 바뀌는 것, 승인받을 것, 지금 결정할 것(decisions.md 항목 제목, 없으면 "없음"), 구조 표 한 장, 상위 위험과 `확인 필요` 건수, 각 항목의 `01-design.md` 절 링크를 둔다.
 
@@ -116,8 +128,8 @@ status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `ski
 
 ## 승인 게이트
 
-- **Gate 1** (`design.md` 와 `decisions.md` 를 보고): `decisions.md` 의 설계 `[승인]` 항목에 사용자가 승인해야 T02 진행.
-- **Gate 2** (`05-review.md` 뒤): 리뷰가 pass 여야 `final.md` 진행.
+- **Gate 1** (`design.md` 와 `decisions.md` 를 보고): 라운드마다 `decisions.md` 의 그 라운드 설계 `[승인]` 항목에 사용자가 승인해야 그 라운드의 T02 진행.
+- **Gate 2** (`05-review.md` 뒤): 리뷰가 pass 면 마무리할지 더 진행할지를 사용자에게 묻고, `final.md` 는 사용자가 마무리를 요청했을 때만 만든다.
 - 승인과 결정 요청은 모두 `decisions.md` 항목으로 등록한다 ('결정과 승인 기록' 절).
 
 ## 실패 라우팅
@@ -128,6 +140,6 @@ status 값: `pending` / `in_progress` / `done` / `blocked`(사유 필수) / `ski
 | --- | --- |
 | 코드 이슈, 회귀 | implementer 재작업 |
 | 테스트 이슈 | tester 재작업 |
-| 브리프 애매 | architect + 사용자 |
+| 브리프 애매, 설계 변경 필요 | architect + 사용자 (새 라운드) |
 
-재작업은 대상별 최대 1회이고 두 번째 실패는 `decisions.md` 에 `[결정]` 항목으로 등록해 사용자에게 알린다.
+재작업은 같은 라운드 안에서 대상별 최대 1회(새 라운드에서는 다시 센다)이고 두 번째 실패는 `decisions.md` 에 `[결정]` 항목으로 등록해 사용자에게 알린다.

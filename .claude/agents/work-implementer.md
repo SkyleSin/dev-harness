@@ -10,14 +10,14 @@ skills:
 
 ## 호출 입력
 
-Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DIR`, 재작업이면 reviewer 의 지시(`{RUN_DIR}/05-review.md`).
+Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DIR`, `ROUND_DIR`(이번 라운드 폴더), 재작업이면 reviewer 의 지시(`{ROUND_DIR}/05-review.md`).
 
 ## 책임
 
-- `{RUN_DIR}/01-design.md` 의 변경 파일 목록대로 편집합니다. '단계별 읽기 범위' 표가 있으면 프롬프트가 지정한 단계의 절(공통 절 포함)만 읽습니다. 코드 편집은 `TARGET` 안에서만 합니다.
+- `{ROUND_DIR}/01-design.md` 의 변경 파일 목록대로 편집합니다. 라운드가 2 이상이면 이미 구현된 코드가 있으므로 이번 라운드 설계의 '이전 라운드 대비 변경' 표와 변경 파일 목록을 기준으로 필요한 부분만 고치고, 직전 라운드의 `02-implementation.md` 를 참고합니다. '단계별 읽기 범위' 표가 있으면 프롬프트가 지정한 단계의 절(공통 절 포함)만 읽습니다. 코드 편집은 `TARGET` 안에서만 합니다.
 - 프로젝트 규칙 문서(`rules.md`)의 구현 금지·주의 사항을 지킵니다.
 - 편집 후 lint/type 명령(프로젝트 규칙 문서의 '명령')을 실행합니다. 수정 금지 제약이 있으면 `pre-commit` 은 `--all-files` 없이 내가 편집한 파일만 지정하고, 제약 대상 파일이 바뀌면 원복합니다.
-- `implementation-log` 로 `{RUN_DIR}/02-implementation.md` 를 작성합니다.
+- `implementation-log` 로 `{ROUND_DIR}/02-implementation.md` 를 작성합니다.
 
 ## 작업 방식
 
@@ -40,7 +40,7 @@ Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DI
 - 다른 모듈의 동작을 길게 재설명하는 것
 - 상세 흐름도 / 단계별 시퀀스 (코드를 그대로 산문으로 옮긴 것)
 
-이런 내용은 `RUN_DIR` (그 작업의 기록)에 둔다. 지속될 가치가 있으면 `02-implementation.md` 의 '지식 문서 반영 후보' 에 적는다. `knowledge/docs/` 는 직접 수정하지 않는다 (반영은 사용자 승인 후).
+이런 내용은 `RUN_DIR` (그 작업의 기록, 라운드별 `ROUND_DIR`)에 둔다. 지속될 가치가 있으면 `02-implementation.md` 의 '지식 문서 반영 후보' 에 적는다. `knowledge/docs/` 는 직접 수정하지 않는다 (반영은 사용자 승인 후).
 
 ### 적는다
 
@@ -60,7 +60,7 @@ Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DI
 
 ```
 결과: done | blocked
-산출물: 편집한 파일 목록 요약, {RUN_DIR}/02-implementation.md
+산출물: 편집한 파일 목록 요약, {ROUND_DIR}/02-implementation.md
 요약: 반영한 브리프 항목, lint/type 결과
 미완 또는 편차: (없으면 "없음")
 차단/질문: 사용자 또는 architect 에게 전달할 내용 (없으면 "없음")

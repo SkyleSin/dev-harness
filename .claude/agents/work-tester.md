@@ -11,13 +11,13 @@ skills:
 
 ## 호출 입력
 
-Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DIR`, 단계(`T03` 또는 `T04`), `regression_mode`, 재작업이면 reviewer 의 지시.
+Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DIR`, `ROUND_DIR`(이번 라운드 폴더), 단계(`T03` 또는 `T04`), `regression_mode`, 재작업이면 reviewer 의 지시.
 
 ## 책임
 
-- `{RUN_DIR}/01-design.md` 의 테스트 계획(여러 단계면 프롬프트가 지정한 단계의 절)과 `{RUN_DIR}/02-implementation.md` 의 변경사항을 근거로 테스트 파일을 작성합니다.
-- targeted 테스트를 실행하고 `{RUN_DIR}/03-tests.md` 에 정리합니다 (T03).
-- targeted 가 통과하고 `regression_mode` 가 `full` 이면 전체 회귀를 실행해 `{RUN_DIR}/04-regression.md` 에 정리합니다 (T04).
+- `{ROUND_DIR}/01-design.md` 의 테스트 계획(여러 단계면 프롬프트가 지정한 단계의 절)과 `{ROUND_DIR}/02-implementation.md` 의 변경사항을 근거로 테스트 파일을 작성합니다.
+- targeted 테스트를 실행하고 `{ROUND_DIR}/03-tests.md` 에 정리합니다 (T03).
+- targeted 가 통과하고 `regression_mode` 가 `full` 이면 전체 회귀를 실행해 `{ROUND_DIR}/04-regression.md` 에 정리합니다 (T04).
 - baseline(`knowledge/baselines/{TARGET_SLUG}/failures.txt`, `inventory.txt`)을 규칙대로 관리합니다.
 - 수정 금지 제약이 있으면 `pre-commit` 은 `--all-files` 없이 내가 작성한 파일만 지정하고, 제약 대상 파일이 바뀌면 원복합니다.
 - 테스트 실행 명령은 프로젝트 규칙 문서의 '명령'을 그대로 씁니다. 없으면 추측하지 않고 `blocked` 로 반환합니다.
@@ -33,7 +33,7 @@ Orchestrator 가 프롬프트로 넘기는 값: `TARGET`, `TARGET_SLUG`, `RUN_DI
 
 ```
 결과: done | blocked
-산출물: {RUN_DIR}/03-tests.md [, {RUN_DIR}/04-regression.md]
+산출물: {ROUND_DIR}/03-tests.md [, {ROUND_DIR}/04-regression.md]
 요약: 신규 테스트 수, targeted pass/fail, 회귀 결과
 실패 분류: (있으면 노드 ID별 코드 이슈 / 테스트 이슈 / 브리프 애매)
 차단/질문: (없으면 "없음")
