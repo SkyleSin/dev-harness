@@ -2,7 +2,7 @@
 
 `work-orchestrator` 하네스의 실행 산출물 규약. 산출물은 하네스 저장소가 아니라 환경별 지식 저장소(`knowledge/`)에 쌓인다.
 
-**실행(run) 하나는 작업 주제 하나이고, 그 안에 라운드(round)가 여러 번 쌓인다.** 라운드는 설계 하나와 그 설계로 진행한 구현·테스트·회귀·리뷰의 묶음이다. 결정이나 리뷰 결과로 설계가 바뀌면 같은 실행 안에 새 라운드를 만든다.
+**실행(run) 하나는 작업 주제 하나이고, 그 안에 라운드(round)가 여러 번 쌓인다. `final.md` 가 나오면 실행은 종료된다.** 종료된 실행은 다시 열지 않고 같은 주제와 비슷한 후속은 새 실행으로 만든다. `final.md` 전의 후속 요구는 모두 같은 실행에 붙인다. 라운드는 설계 하나와 그 설계로 진행한 구현·테스트·회귀·리뷰의 묶음이다. 결정이나 리뷰 결과로 설계가 바뀌면 같은 실행 안에 새 라운드를 만들고, 설계가 바뀌지 않는 간단한 수정은 설계 없는 간단 라운드로 붙인다.
 
 ## 폴더
 
@@ -32,7 +32,7 @@ knowledge/
 | `03-tests.md` | work-tester | reviewer | targeted 테스트 결과 |
 | `04-regression.md` | work-tester | reviewer | 전체 회귀 결과 |
 | `05-review.md` | work-reviewer | orchestrator(Gate 2) | 최종 판정 |
-| `light.md` | orchestrator | 사용자, 다음 실행 | 간단 경로 전용 요약: `final.md` 와 `improvement-log.md` 를 대신한다. 이 경로에는 `01`, `design.md`, `decisions.md`(승인 항목 제외), `05` 가 없다 |
+| `light.md` | orchestrator | 사용자, 다음 실행 | 간단 경로 전용 요약(별도 실행이면 실행 폴더에, 열린 실행 안의 간단 라운드면 그 라운드 폴더에): `final.md` 와 `improvement-log.md` 를 대신한다. 이 경로에는 `01`, `design.md`, `decisions.md`(승인 항목 제외), `05` 가 없다. 간단 라운드도 `01`, `design.md`, `05` 가 없다 |
 | `final.md` | orchestrator | 사용자, 다음 실행 | 커밋 메시지 초안, 라운드별 요지, 변경 요약, 남은 위험, 커밋이 필요한 저장소(코드·`knowledge/`) |
 | `improvement-log.md` | orchestrator | 다음 개선 | 프로젝트 문서 갱신 후보, 하네스 개선 아이디어 |
 
